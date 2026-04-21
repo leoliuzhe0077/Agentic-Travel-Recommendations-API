@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__arrivia-recommendations__get_member_profile",
+      "mcp__arrivia-recommendations__get_partner_rules",
+      "mcp__arrivia-recommendations__get_recommendations"
+    ]
+  }
+}

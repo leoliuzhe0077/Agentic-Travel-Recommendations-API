@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # MCP Server (stdio mode - for AI agent integration)
+  mcp-server:
+    build:
+      context: ..
+      dockerfile: config/Dockerfile
+    container_name: arrivia-mcp-server
+    volumes:
+      - ../logs:/app/logs
+    environment:
+      - LOG_LEVEL=INFO
+    stdin_open: true
+    tty: true
+
+  # FastAPI HTTP service (for REST API access)
+  api-server:
+    build:
+      context: ..
+      dockerfile: config/Dockerfile
+    container_name: arrivia-api-server
+    command: python -m uvicorn http_server:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../logs:/app/logs
+    environment:
+      - LOG_LEVEL=INFO
+
+  # CLI demo service
+  cli-demo:
+    build:
+      context: ..
+      dockerfile: config/Dockerfile
+    container_name: arrivia-cli-demo
+    command: python scripts/cli.py demo
+    profiles:
+      - demo
